@@ -1,0 +1,21 @@
+[package]
+name = "api-login"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Servidor Web
+actix-web = "4"
+actix-files = "0.6"
+actix-cors= "0.7"
+# Manejo de JSON y Serialización
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# Base de Datos (PostgreSQL)
+# Es vital incluir "runtime-tokio-rustls" para que funcione con Actix
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "macros", "uuid", "chrono"] }
+dotenvy = "0.15" # Variables de entorno (.env)
+argon2 = "0.5" # Seguridad: Encriptación de contraseñas
+chrono = { version = "0.4", features = ["serde"] } # Utilidades: Manejo de fechas y tiempos
+tokio = { version = "1", features = ["full"] } # Asincronía
+lettre = "0.11" # Envió de correos (Para el 2FA más adelante)
